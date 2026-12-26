@@ -21,7 +21,6 @@ A 7B model trained from random initialization requires substantial compute and a
 3. A long training run and checkpoint storage.
 4. Evaluation and safety review.
 
-Your 8 GB RAM / MX330 computer is suitable for editing the code and preparing small datasets, **not** for training this 7B model. The training configuration is intended for contributors with capable GPU hardware. The default architecture uses full multi-head attention for a straightforward independent implementation; the model is roughly 7B parameters and can require about 13 GiB just for BF16 weights, plus optimizer states and activations during training.
 
 ## Quick start
 
