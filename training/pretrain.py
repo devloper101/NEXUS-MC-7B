@@ -28,6 +28,7 @@ def main():
     cfg,tcfg=load_model_config(a.config)
     torch.manual_seed(int(tcfg.get("seed",42)))
     model=NEXUSMC(cfg).to(device)
+    model.gradient_checkpointing=bool(tcfg.get("gradient_checkpointing", False))
     if tcfg.get("bf16",True) and device.type=="cuda" and torch.cuda.is_bf16_supported():
         dtype=torch.bfloat16
     elif device.type=="cuda": dtype=torch.float16
@@ -53,7 +54,7 @@ def main():
             x=get_batch(data,micro,seq,device)
             y=x.clone()
             with torch.autocast(device_type=device.type,dtype=dtype,enabled=(device.type=="cuda")):
-                result=raw(x,labels=y); loss=result["loss"]/accum
+                result=model(x,labels=y); loss=result["loss"]/accum
             scaler.scale(loss).backward()
             running += loss.item()
         scaler.unscale_(opt)
