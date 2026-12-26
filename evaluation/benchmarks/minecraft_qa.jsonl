@@ -1,0 +1,4 @@
+{"id": "craft-001", "question": "What information is needed to determine a crafting recipe accurately?", "reference_answer": "The Minecraft edition and version, the recipe ingredients and arrangement, and whether a crafting table is required."}
+{"id": "redstone-001", "question": "What is the role of a redstone repeater?", "reference_answer": "It can extend a redstone signal, introduce delay, and act as a one-way signal component."}
+{"id": "survival-001", "question": "Why should a Minecraft strategy specify its game version?", "reference_answer": "Game mechanics and recipes can change between versions and editions."}
+{"id": "farming-001", "question": "What should be checked before trusting an automatic farm tutorial?", "reference_answer": "Version compatibility, required materials, mechanics, dimensions, conditions and evidence that it works."}

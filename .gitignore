@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env
+data/raw/*
+data/processed/*
+data/sft/*
+artifacts/
+runs/
+*.pt
+*.bin
+*.model
